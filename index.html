@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Geral Refrigerações | Manutenção Preventiva Empresarial</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@300;600;800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+
+<style>
+
+:root{
+--green-dark:#071b13;
+--green-deep:#0d281d;
+--green-main:#1f513c;
+--green-mid:#2f7a59;
+--green-light:#78b89a;
+--green-soft:#dff1e8;
+--white:#ffffff;
+--off:#f7faf8;
+--text:#112019;
+--muted:#5e7668;
+
+--shadow-lg:0 20px 60px rgba(0,0,0,.25);
+--shadow-md:0 10px 30px rgba(0,0,0,.12);
+
+--radius:18px;
+--radius-lg:28px;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'DM Sans',sans-serif;
+background:var(--off);
+color:var(--text);
+overflow-x:hidden;
+}
+
+nav{
+position:fixed;
+top:0;
+left:0;
+right:0;
+z-index:999;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:18px 6vw;
+background:rgba(7,27,19,.93);
+backdrop-filter:blur(16px);
+border-bottom:1px solid rgba(255,255,255,.05);
+transition:.3s;
+}
+
+.nav-logo{
+display:flex;
+align-items:center;
+gap:12px;
+font-family:'Fraunces',serif;
+font-size:1.3rem;
+font-weight:800;
+color:white;
+text-decoration:none;
+}
+
+.nav-logo span{
+color:var(--green-light);
+}
+
+.logo-icon{
+width:38px;
+height:38px;
+background:rgba(255,255,255,.08);
+border-radius:12px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:18px;
+color:white;
+}
+
+nav ul{
+display:flex;
+gap:28px;
+list-style:none;
+}
+
+nav ul a{
+text-decoration:none;
+color:rgba(255,255,255,.72);
+font-size:.92rem;
+font-weight:500;
+transition:.2s;
+}
+
+nav ul a:hover{
+color:white;
+}
+
+.nav-btn{
+background:var(--green-mid);
+padding:11px 22px;
+border-radius:50px;
+color:white!important;
+font-weight:700!important;
+}
+
+.hero{
+min-height:100vh;
+background:
+linear-gradient(rgba(5,15,11,.88),rgba(5,15,11,.92)),
+url('https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=1600&auto=format&fit=crop') center/cover;
+display:flex;
+align-items:center;
+padding:130px 6vw 90px;
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+width:700px;
+height:700px;
+background:radial-gradient(circle,rgba(120,184,154,.15),transparent 70%);
+top:-200px;
+right:-200px;
+}
+
+.hero-content{
+max-width:760px;
+position:relative;
+z-index:2;
+}
+
+.hero-badge{
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:8px 18px;
+border-radius:50px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.08);
+color:var(--green-light);
+font-size:.78rem;
+font-weight:700;
+letter-spacing:1px;
+text-transform:uppercase;
+margin-bottom:26px;
+}
+
+.hero h1{
+font-family:'Fraunces',serif;
+font-size:clamp(3rem,6vw,5.3rem);
+line-height:1.03;
+font-weight:800;
+color:white;
+margin-bottom:28px;
+}
+
+.hero h1 em{
+font-style:italic;
+color:var(--green-light);
+}
+
+.hero-sub{
+font-size:1.15rem;
+line-height:1.9;
+color:rgba(255,255,255,.76);
+max-width:700px;
+margin-bottom:30px;
+font-weight:300;
+}
+
+.hero-alert{
+display:inline-block;
+background:rgba(120,184,154,.12);
+border:1px solid rgba(120,184,154,.25);
+padding:14px 18px;
+border-radius:14px;
+color:rgba(255,255,255,.88);
+font-size:.95rem;
+margin-bottom:34px;
+}
+
+.hero-actions{
+display:flex;
+flex-wrap:wrap;
+gap:16px;
+}
+
+.btn-primary{
+background:var(--green-mid);
+color:white;
+text-decoration:none;
+padding:18px 34px;
+border-radius:50px;
+font-weight:700;
+transition:.25s;
+box-shadow:0 10px 30px rgba(47,122,89,.35);
+}
+
+.btn-secondary{
+border:1px solid rgba(255,255,255,.2);
+padding:18px 32px;
+border-radius:50px;
+text-decoration:none;
+color:white;
+font-weight:600;
+transition:.25s;
+}
+
+.hero-mini{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+margin-top:55px;
+}
+
+.mini-card{
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.06);
+padding:20px 26px;
+border-radius:20px;
+backdrop-filter:blur(10px);
+}
+
+.mini-card strong{
+display:block;
+font-size:2rem;
+font-family:'Fraunces',serif;
+color:var(--green-light);
+}
+
+.mini-card span{
+font-size:.85rem;
+color:rgba(255,255,255,.65);
+}
+
+.brands{
+background:white;
+padding:34px 6vw;
+border-bottom:1px solid rgba(0,0,0,.05);
+}
+
+.brands p{
+text-align:center;
+color:var(--muted);
+font-size:.92rem;
+margin-bottom:18px;
+}
+
+.brands-row{
+display:flex;
+justify-content:center;
+gap:36px;
+flex-wrap:wrap;
+font-weight:700;
+color:var(--green-main);
+}
+
+section{
+padding:100px 6vw;
+}
+
+.section-tag{
+display:inline-block;
+margin-bottom:14px;
+font-size:.8rem;
+font-weight:700;
+letter-spacing:1px;
+text-transform:uppercase;
+color:var(--green-mid);
+}
+
+.section-title{
+font-family:'Fraunces',serif;
+font-size:clamp(2rem,4vw,3.4rem);
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.section-desc{
+font-size:1.05rem;
+line-height:1.9;
+color:var(--muted);
+max-width:700px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:24px;
+margin-top:60px;
+}
+
+.card{
+background:white;
+border-radius:var(--radius-lg);
+padding:38px;
+border:1px solid rgba(0,0,0,.05);
+transition:.3s;
+box-shadow:0 5px 20px rgba(0,0,0,.03);
+}
+
+.card-icon{
+width:64px;
+height:64px;
+border-radius:18px;
+background:var(--green-soft);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+margin-bottom:22px;
+}
+
+#winter{
+background:var(--green-deep);
+color:white;
+}
+
+.loss-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:20px;
+margin-top:50px;
+}
+
+.loss-card{
+background:rgba(255,255,255,.06);
+padding:30px;
+border-radius:22px;
+}
+
+.process{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:22px;
+margin-top:55px;
+}
+
+.process-card{
+background:white;
+padding:34px;
+border-radius:26px;
+position:relative;
+}
+
+.process-num{
+font-size:4rem;
+font-family:'Fraunces',serif;
+color:rgba(47,122,89,.12);
+position:absolute;
+right:20px;
+top:0;
+}
+
+.testimonials{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:24px;
+margin-top:60px;
+}
+
+.testimonial{
+background:white;
+padding:38px;
+border-radius:26px;
+}
+
+.faq{
+margin-top:60px;
+display:flex;
+flex-direction:column;
+gap:18px;
+}
+
+.faq-item{
+background:white;
+padding:28px;
+border-radius:22px;
+}
+
+.cta{
+background:linear-gradient(135deg,#0d281d,#163d2c);
+color:white;
+text-align:center;
+}
+
+.cta-buttons{
+display:flex;
+justify-content:center;
+gap:18px;
+flex-wrap:wrap;
+margin-top:30px;
+}
+
+.btn-whatsapp,
+.btn-outline{
+padding:18px 28px;
+border-radius:50px;
+text-decoration:none;
+font-weight:700;
+}
+
+.btn-whatsapp{
+background:#25D366;
+color:white;
+}
+
+.btn-outline{
+border:1px solid rgba(255,255,255,.2);
+color:white;
+}
+
+footer{
+background:#06140f;
+padding:60px 6vw;
+color:rgba(255,255,255,.65);
+}
+
+.footer-top{
+display:flex;
+justify-content:space-between;
+gap:30px;
+flex-wrap:wrap;
+padding-bottom:30px;
+border-bottom:1px solid rgba(255,255,255,.08);
+margin-bottom:30px;
+}
+
+.footer-logo{
+font-family:'Fraunces',serif;
+font-size:1.4rem;
+font-weight:800;
+color:white;
+margin-bottom:12px;
+}
+
+.footer-logo span{
+color:var(--green-light);
+}
+
+.footer-links{
+display:flex;
+gap:22px;
+flex-wrap:wrap;
+}
+
+.footer-links a{
+color:rgba(255,255,255,.72);
+text-decoration:none;
+}
+
+.float-wa{
+position:fixed;
+bottom:30px;
+right:30px;
+background:#25D366;
+padding:16px 22px;
+border-radius:60px;
+display:flex;
+align-items:center;
+gap:14px;
+text-decoration:none;
+color:white;
+font-weight:700;
+z-index:999;
+}
+
+.wa-text{
+display:flex;
+flex-direction:column;
+line-height:1.2;
+}
+
+@media(max-width:900px){
+
+.hero{
+background:
+linear-gradient(rgba(5,15,11,.82),rgba(5,15,11,.9)),
+url('https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=1600&auto=format&fit=crop') center center/cover no-repeat;
+}
+
+.hero::before{
+width:420px;
+height:420px;
+right:-120px;
+top:-80px;
+}
+
+section{
+padding:70px 5vw;
+}
+
+
+nav{
+padding:14px 5vw;
+}
+
+nav ul{
+display:none;
+}
+
+.hero{
+min-height:auto;
+padding:110px 5vw 70px;
+}
+
+.hero h1{
+font-size:2.35rem;
+line-height:1.08;
+}
+
+.hero-actions{
+flex-direction:column;
+}
+
+.btn-primary,
+.btn-secondary{
+width:100%;
+text-align:center;
+}
+
+.hero-mini{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+margin-top:38px;
+}
+
+.hero-mini .mini-card:last-child{
+grid-column:1/3;
+}
+
+
+.mini-card{
+padding:14px;
+}
+
+.mini-card strong{
+font-size:1.3rem;
+}
+
+.mini-card span{
+font-size:.72rem;
+}
+
+.grid{
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+align-items:stretch;
+}
+
+#planos .grid{
+grid-template-columns:1fr;
+gap:20px;
+}
+
+#planos .card{
+width:100%;
+padding:26px 20px;
+transform:none!important;
+}
+
+#planos .card h2{
+font-size:2rem!important;
+word-break:break-word;
+}
+
+#planos .card ul{
+font-size:.9rem;
+}
+
+
+.card{
+padding:22px 18px;
+border-radius:22px;
+}
+
+.card:hover{
+transform:none;
+}
+
+
+.card h3{
+font-size:1rem;
+line-height:1.35;
+}
+
+.section-title{
+font-size:2rem;
+line-height:1.1;
+}
+
+.section-desc{
+font-size:.96rem;
+line-height:1.7;
+}
+
+
+.card p{
+font-size:.82rem;
+line-height:1.55;
+}
+
+.process,
+.testimonials,
+.loss-grid{
+grid-template-columns:1fr;
+}
+
+.float-wa .wa-text{
+display:none;
+}
+
+.float-wa{
+right:14px;
+bottom:14px;
+padding:14px;
+border-radius:50%;
+animation:floatPulse 2s infinite;
+}
+
+@keyframes floatPulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="#" class="nav-logo">
+<div class="logo-icon">❄</div>
+Geral <span>Refrigerações</span>
+</a>
+
+<ul>
+<li><a href="#servicos">Serviços</a></li>
+<li><a href="#winter">Prevenção</a></li>
+<li><a href="#processo">Processo</a></li>
+<li><a href="#depoimentos">Depoimentos</a></li>
+<li><a href="#planos">Planos</a></li>
+<li><a href="https://wa.me/5551991200464" class="nav-btn">Solicitar avaliação</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+<div class="hero-content">
+
+<div class="hero-badge">
+✦ 10 anos no mercado de refrigeração
+</div>
+
+<h1>
+Evite prejuízos no verão fazendo a
+<em>manutenção preventiva</em>
+agora no inverno.
+</h1>
+
+<p class="hero-sub">
+Empresas que realizam manutenção preventiva reduzem consumo de energia, evitam paradas inesperadas e aumentam significativamente a vida útil dos equipamentos.
+</p>
+
+<div class="hero-actions">
+<a href="https://wa.me/5551991200464" class="btn-primary">
+Solicitar avaliação técnica
+</a>
+
+<a href="#servicos" class="btn-secondary">
+Ver serviços
+</a>
+</div>
+
+<div class="hero-mini">
+<div class="mini-card">
+<strong>+500</strong>
+<span>clientes atendidos</span>
+</div>
+
+<div class="mini-card">
+<strong>10+</strong>
+<span>anos de experiência</span>
+</div>
+
+<div class="mini-card">
+<strong>30%</strong>
+<span>economia energética</span>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="brands">
+<p>
+Especialistas e autorizados em manutenção de grandes marcas
+</p>
+
+<div class="brands-row">
+<span>LG</span>
+<span>Samsung</span>
+<span>Daikin</span>
+<span>Springer Midea</span>
+<span>Elgin</span>
+<span>Gree</span>
+</div>
+</section>
+
+<section id="servicos">
+<span class="section-tag">— Serviços empresariais</span>
+<h2 class="section-title">Soluções completas em refrigeração para empresas</h2>
+
+<div class="grid">
+<div class="card">
+<div class="card-icon">🛡️</div>
+<h3>Manutenção Preventiva</h3>
+<p>Inspeções técnicas completas para evitar falhas e reduzir consumo.</p>
+</div>
+
+<div class="card">
+<div class="card-icon">❄️</div>
+<h3>Instalação Profissional</h3>
+<p>Instalação técnica seguindo padrões profissionais.</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🧼</div>
+<h3>Higienização Completa</h3>
+<p>Eliminação de fungos e sujeiras do sistema.</p>
+</div>
+
+<div class="card">
+<div class="card-icon">⚡</div>
+<h3>Eficiência Energética</h3>
+<p>Redução de consumo elétrico e melhora de performance.</p>
+</div>
+</div>
+</section>
+
+<section id="winter">
+<span class="section-tag">— Estratégia inteligente</span>
+<h2 class="section-title">O inverno é o momento ideal para manutenção preventiva</h2>
+
+<div class="loss-grid">
+<div class="loss-card">
+<h4>⚠️ Aumento na conta de energia</h4>
+<p>Equipamentos sem manutenção consomem mais.</p>
+</div>
+
+<div class="loss-card">
+<h4>⚠️ Paradas inesperadas</h4>
+<p>Falhas podem impactar clientes e operação.</p>
+</div>
+</div>
+</section>
+
+<section id="processo">
+<span class="section-tag">— Atendimento profissional</span>
+<h2 class="section-title">Como funciona o atendimento empresarial</h2>
+
+<div class="process">
+<div class="process-card">
+<div class="process-num">1</div>
+<h3>Diagnóstico técnico</h3>
+<p>Avaliação completa dos equipamentos.</p>
+</div>
+
+<div class="process-card">
+<div class="process-num">2</div>
+<h3>Cronograma preventivo</h3>
+<p>Plano estratégico para evitar falhas.</p>
+</div>
+</div>
+</section>
+
+<section id="planos">
+<span class="section-tag">— Planos empresariais</span>
+<h2 class="section-title">Escolha o plano ideal para sua empresa</h2>
+
+<p class="section-desc">
+Empresas que investem em manutenção preventiva evitam prejuízos, reduzem custos operacionais e aumentam a vida útil dos equipamentos.
+</p>
+
+<div class="grid" style="margin-top:50px;align-items:stretch;">
+
+<div class="card" style="position:relative;">
+<h3 style="margin-bottom:10px;">Plano Essencial</h3>
+<p style="margin-bottom:22px;color:var(--muted);">
+Ideal para pequenas empresas que desejam evitar falhas básicas.
+</p>
+
+<h2 style="font-size:2.4rem;margin-bottom:20px;font-family:'Fraunces',serif;">
+Sob consulta
+</h2>
+
+<ul style="display:flex;flex-direction:column;gap:12px;list-style:none;margin-bottom:30px;color:var(--muted);line-height:1.6;">
+<li>✔️ 1 manutenção preventiva anual</li>
+<li>✔️ Limpeza técnica</li>
+<li>✔️ Relatório básico</li>
+<li>✔️ Suporte prioritário</li>
+</ul>
+
+<a href="https://wa.me/5551991200464?text=Olá!%20Quero%20solicitar%20uma%20avaliação%20do%20Plano%20Essencial." class="btn-primary" style="display:block;text-align:center;">
+Solicitar avaliação
+</a>
+</div>
+
+<div class="card" style="position:relative;border:2px solid var(--green-mid);transform:scale(1.03);box-shadow:var(--shadow-lg);overflow:hidden;">
+
+<div style="position:absolute;top:18px;right:-35px;background:var(--green-mid);color:white;padding:8px 40px;font-size:.75rem;font-weight:700;transform:rotate(35deg);">
+MAIS ESCOLHIDO
+</div>
+
+<h3 style="margin-bottom:10px;">Plano Performance</h3>
+<p style="margin-bottom:22px;color:var(--muted);">
+A melhor relação entre prevenção, economia e suporte técnico.
+</p>
+
+<h2 style="font-size:2.7rem;margin-bottom:20px;font-family:'Fraunces',serif;color:var(--green-main);">
+Mais solicitado
+</h2>
+
+<ul style="display:flex;flex-direction:column;gap:12px;list-style:none;margin-bottom:30px;color:var(--muted);line-height:1.6;">
+<li>✔️ 2 manutenções preventivas anuais</li>
+<li>✔️ Higienização completa</li>
+<li>✔️ Relatórios detalhados</li>
+<li>✔️ Atendimento prioritário</li>
+<li>✔️ Redução de consumo energético</li>
+</ul>
+
+<a href="https://wa.me/5551991200464?text=Olá!%20Tenho%20interesse%20no%20Plano%20Performance%20da%20Geral%20Refrigerações." class="btn-primary" style="display:block;text-align:center;">
+Solicitar proposta
+</a>
+</div>
+
+<div class="card" style="position:relative;background:#0d281d;color:white;">
+<h3 style="margin-bottom:10px;color:white;">Plano Premium Empresarial</h3>
+<p style="margin-bottom:22px;color:rgba(255,255,255,.72);">
+Para empresas que não podem correr riscos operacionais.
+</p>
+
+<h2 style="font-size:2.5rem;margin-bottom:20px;font-family:'Fraunces',serif;color:white;">
+Personalizado
+</h2>
+
+<ul style="display:flex;flex-direction:column;gap:12px;list-style:none;margin-bottom:30px;color:rgba(255,255,255,.75);line-height:1.6;">
+<li>✔️ Atendimento técnico recorrente</li>
+<li>✔️ Gestão preventiva completa</li>
+<li>✔️ Atendimento emergencial</li>
+<li>✔️ Prioridade máxima</li>
+<li>✔️ Contrato empresarial personalizado</li>
+</ul>
+
+<a href="https://wa.me/5551991200464?text=Olá!%20Quero%20falar%20sobre%20o%20Plano%20Premium%20Empresarial." class="btn-primary" style="display:block;text-align:center;background:white;color:#0d281d;">
+Falar com especialista
+</a>
+</div>
+
+</div>
+
+<div style="margin-top:35px;background:rgba(47,122,89,.08);border:1px solid rgba(47,122,89,.15);padding:22px;border-radius:20px;text-align:center;line-height:1.8;color:var(--muted);">
+⚠️ Empresas que deixam a manutenção para o verão normalmente enfrentam filas, custos mais altos e maior risco de paralisação.
+</div>
+
+</section>
+
+<section id="depoimentos">
+<span class="section-tag">— Depoimentos</span>
+<h2 class="section-title">Empresas que confiaram na Geral Refrigerações</h2>
+
+<div class="testimonials">
+<div class="testimonial">
+★★★★★
+<p>“Fechamos manutenção preventiva antes do verão e evitamos problemas justamente no período de maior uso.”</p>
+<strong>José Enialdo</strong>
+</div>
+
+<div class="testimonial">
+★★★★★
+<p>“Equipe extremamente comprometida, organizada e rápida. Hoje temos muito mais tranquilidade na operação da empresa.”</p>
+<strong>Jacir Dias</strong>
+</div>
+<div class="testimonial">
+★★★★★
+<p>“Atendimento extremamente profissional.”</p>
+<strong>Everton Santos</strong>
+</div>
+
+<div class="testimonial">
+★★★★★
+<p>“Reduzimos falhas e consumo de energia.”</p>
+<strong>Carla Eckardt</strong>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-top">
+<div>
+<div class="footer-logo">
+Geral <span>Refrigerações</span>
+</div>
+<p>
+10 anos entregando soluções profissionais.
+</p>
+</div>
+</div>
+
+<div class="footer-info">
+📍 Novo Hamburgo, Rio Grande do Sul<br/>
+📞 (51) 99120-0464<br/>
+✉️ geralrefrigeracoes.nh@gmail.com
+</div>
+</footer>
+
+<a href="https://wa.me/5551991200464" class="float-wa">
+<div style="font-size:22px;">📱</div>
+<div class="wa-text">
+Solicite uma avaliação preventiva
+<span>Resposta em poucos minutos</span>
+</div>
+</a>
+
+<script>
+
+const nav = document.querySelector('nav');
+
+window.addEventListener('scroll', () => {
+nav.style.padding =
+window.scrollY > 40
+? '12px 6vw'
+: '18px 6vw';
+});
+
+</script>
+
+</body>
+</html>
